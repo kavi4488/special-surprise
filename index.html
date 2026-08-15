@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #ffb6c9, transparent 40%),
+                radial-gradient(circle at bottom right, #ff4f81, transparent 40%),
+                linear-gradient(135deg, #ff758c, #ff7eb3);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Card */
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.18);
+
+            border: 1px solid rgba(255,255,255,0.3);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.2);
+
+            color: white;
+
+            z-index: 10;
+
+            animation: cardAppear 1.5s ease;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* Big Heart */
+
+        .big-heart {
+
+            font-size: 80px;
+
+            margin-bottom: 15px;
+
+            animation: heartbeat 1.2s infinite;
+
+        }
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        h1 {
+
+            font-size: 34px;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 3px 10px rgba(0,0,0,0.2);
+
+        }
+
+
+        p {
+
+            font-size: 18px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* Buttons */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 20px;
+
+            min-height: 70px;
+
+        }
+
+
+        button {
+
+            border: none;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.2);
+
+        }
+
+
+        #yesBtn {
+
+            background: white;
+
+            color: #ff4f81;
+
+        }
+
+
+        #yesBtn:hover {
+
+            transform: scale(1.1);
+
+            box-shadow:
+                0 8px 25px rgba(255,255,255,0.5);
+
+        }
+
+
+        #noBtn {
+
+            background: #ff3864;
+
+            color: white;
+
+            position: relative;
+
+            z-index: 20;
+
+        }
+
+
+        /* Final Message */
+
+        #message {
+
+            display: none;
+
+            margin-top: 25px;
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            line-height: 1.7;
+
+            animation: messageAppear 1.5s ease;
+
+        }
+
+
+        @keyframes messageAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        /* Floating Hearts */
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -50px;
+
+            pointer-events: none;
+
+            z-index: 5;
+
+            animation:
+                heartFloat 5s linear forwards;
+
+        }
+
+
+        @keyframes heartFloat {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    scale(0.5)
+                    rotate(0deg);
+
+                opacity: 1;
+
+            }
+
+            50% {
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-110vh)
+                    scale(1.5)
+                    rotate(360deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* Small background hearts */
+
+        .bg-heart {
+
+            position: fixed;
+
+            color: rgba(255,255,255,0.35);
+
+            pointer-events: none;
+
+            animation:
+                backgroundFloat 8s linear infinite;
+
+        }
+
+
+        @keyframes backgroundFloat {
+
+            from {
+
+                transform:
+                    translateY(100vh)
+                    rotate(0deg);
+
+            }
+
+            to {
+
+                transform:
+                    translateY(-120vh)
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* Mobile */
+
+        @media(max-width:600px) {
+
+            .card {
+
+                padding: 30px 20px;
+
+            }
+
+            .big-heart {
+
+                font-size: 65px;
+
+            }
+
+            h1 {
+
+                font-size: 28px;
+
+            }
+
+            p {
+
+                font-size: 16px;
+
+            }
+
+            button {
+
+                padding: 13px 25px;
+
+                font-size: 16px;
+
+            }
+
+            #message {
+
+                font-size: 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Main Card -->
+
+    <div class="card">
+
+        <div class="big-heart">
+            ❤️
+        </div>
+
+
+        <h1>
+            Hi sithu... 💕
+        </h1>
+
+
+        <p>
+            I have a little question for you... 👀
+            <br>
+            Please choose honestly. 😌
+        </p>
+
+
+        <div class="buttons">
+
+            <button
+                id="yesBtn"
+                onclick="sayYes()">
+
+                YES ❤️
+
+            </button>
+
+
+            <button
+                id="noBtn">
+
+                NO 😜
+
+            </button>
+
+        </div>
+
+
+        <div id="message">
+
+            Awww... 🥹❤️
+
+            <br><br>
+
+            I knew you would say YES! 💕
+
+            <br>
+
+            You are really special to me. 🫶
+
+            <br><br>
+
+            ❤️ I LIKE YOU ❤️
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+
+        const noBtn =
+            document.getElementById("noBtn");
+
+
+        let noCount = 0;
+
+
+        function moveNoButton() {
+
+            noCount++;
+
+
+            const buttonWidth =
+                noBtn.offsetWidth;
+
+            const buttonHeight =
+                noBtn.offsetHeight;
+
+
+            const maxX =
+                window.innerWidth -
+                buttonWidth -
+                15;
+
+
+            const maxY =
+                window.innerHeight -
+                buttonHeight -
+                15;
+
+
+            const x =
+                Math.random() * maxX;
+
+
+            const y =
+                Math.random() * maxY;
+
+
+            noBtn.style.position =
+                "fixed";
+
+
+            noBtn.style.left =
+                x + "px";
+
+
+            noBtn.style.top =
+                y + "px";
+
+
+            /* Change text */
+
+            if(noCount == 3) {
+
+                noBtn.innerHTML =
+                    "Are you sure? 😏";
+
+            }
+
+            if(noCount == 6) {
+
+                noBtn.innerHTML =
+                    "Nope 😜";
+
+            }
+
+            if(noCount == 10) {
+
+                noBtn.innerHTML =
+                    "You can't catch me 😂";
+
+            }
+
+        }
+
+
+
+        /* PC Mouse */
+
+        noBtn.addEventListener(
+            "mouseenter",
+            moveNoButton
+        );
+
+
+
+        /* Mobile Touch */
+
+        noBtn.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            },
+            {
+                passive:false
+            }
+        );
+
+
+
+        /* Extra protection */
+
+        noBtn.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+
+        function sayYes() {
+
+
+            /* Hide buttons */
+
+            document.querySelector(
+                ".buttons"
+            ).style.display = "none";
+
+
+            /* Change question */
+
+            document.querySelector(
+                "h1"
+            ).innerHTML =
+                "Yayyy! 🥹❤️";
+
+
+            document.querySelector(
+                "p"
+            ).style.display = "none";
+
+
+            /* Show message */
+
+            document.getElementById(
+                "message"
+            ).style.display = "block";
+
+
+            /* Heart explosion */
+
+            createHearts();
+
+
+            /* More hearts after delay */
+
+            setTimeout(
+                createHearts,
+                1500
+            );
+
+
+            setTimeout(
+                createHearts,
+                3000
+            );
+
+
+            /* Try sound */
+
+            playSound();
+
+        }
+
+
+
+        /* =========================
+           HEART CREATOR
+        ========================= */
+
+
+        function createHearts() {
+
+
+            for(
+                let i = 0;
+                i < 40;
+                i++
+            ) {
+
+
+                setTimeout(
+                    function() {
+
+
+                        const heart =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        heart.className =
+                            "heart";
+
+
+                        /* Different hearts */
+
+                        const hearts = [
+                            "❤️",
+                            "💗",
+                            "💖",
+                            "💕",
+                            "💓",
+                            "💘"
+                        ];
+
+
+                        heart.innerHTML =
+                            hearts[
+                                Math.floor(
+                                    Math.random()
+                                    * hearts.length
+                                )
+                            ];
+
+
+                        heart.style.left =
+                            Math.random()
+                            * 100 +
+                            "vw";
+
+
+                        heart.style.fontSize =
+                            (15 +
+                            Math.random()
+                            * 35) +
+                            "px";
+
+
+                        heart.style.animationDuration =
+                            (3 +
+                            Math.random()
+                            * 4) +
+                            "s";
+
+
+                        document.body.appendChild(
+                            heart
+                        );
+
+
+                        setTimeout(
+                            function() {
+
+                                heart.remove();
+
+                            },
+                            7000
+                        );
+
+
+                    },
+                    i * 80
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================
+           BACKGROUND HEARTS
+        ========================= */
+
+
+        function createBackgroundHearts() {
+
+
+            for(
+                let i = 0;
+                i < 15;
+                i++
+            ) {
+
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "bg-heart";
+
+
+                heart.innerHTML =
+                    "♡";
+
+
+                heart.style.left =
+                    Math.random()
+                    * 100 +
+                    "vw";
+
+
+                heart.style.fontSize =
+                    (20 +
+                    Math.random()
+                    * 30) +
+                    "px";
+
+
+                heart.style.animationDelay =
+                    Math.random()
+                    * 8 +
+                    "s";
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+            }
+
+        }
+
+
+        createBackgroundHearts();
+
+
+
+        /* =========================
+           SIMPLE SOUND
+        ========================= */
+
+
+        function playSound() {
+
+
+            try {
+
+
+                const audioContext =
+                    new (
+                        window.AudioContext ||
+                        window.webkitAudioContext
+                    )();
+
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+
+                const gain =
+                    audioContext.createGain();
+
+
+                oscillator.connect(gain);
+
+                gain.connect(
+                    audioContext.destination
+                );
+
+
+                oscillator.frequency.value =
+                    523.25;
+
+
+                oscillator.type =
+                    "sine";
+
+
+                gain.gain.setValueAtTime(
+                    0.2,
+                    audioContext.currentTime
+                );
+
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioContext.currentTime + 1
+                );
+
+
+                oscillator.start();
+
+
+                oscillator.stop(
+                    audioContext.currentTime + 1
+                );
+
+
+            }
+
+            catch(error) {
+
+                console.log(
+                    "Sound unavailable"
+                );
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
